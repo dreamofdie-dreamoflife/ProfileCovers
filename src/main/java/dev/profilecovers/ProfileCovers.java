@@ -1,0 +1,54 @@
+package dev.profilecovers;
+
+import com.google.gson.Gson;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import org.lwjgl.glfw.GLFW;
+import org.slf4j.LoggerFactory;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public final class ProfileCovers implements ClientModInitializer {
+    private static final Path CONFIG = FabricLoader.getInstance().getConfigDir().resolve("profilecovers").resolve("config.json");
+    private static final Gson JSON = new Gson();
+    public static volatile String selected = "";
+
+    @Override
+    public void onInitializeClient() {
+        try {
+            if (Files.isRegularFile(CONFIG)) {
+                String value = JSON.fromJson(Files.readString(CONFIG), String.class);
+                if (value != null) selected = value;
+            }
+        } catch (IOException | RuntimeException e) {
+            LoggerFactory.getLogger("ProfileCovers").warn("Unable to read selection", e);
+        }
+
+        KeyBinding open = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.profilecovers.open", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT,
+                "key.categories.profilecovers"));
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (open.wasPressed()) {
+                if (client.currentScreen == null) client.setScreen(new CoversScreen());
+            }
+        });
+        Catalog.refresh();
+    }
+
+    static void select(String id) {
+        selected = id;
+        try {
+            Files.createDirectories(CONFIG.getParent());
+            Files.writeString(CONFIG, JSON.toJson(id));
+        } catch (IOException e) {
+            LoggerFactory.getLogger("ProfileCovers").warn("Unable to save selection", e);
+        }
+    }
+}
+

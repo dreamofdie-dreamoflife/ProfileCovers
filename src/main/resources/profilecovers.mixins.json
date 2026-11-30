@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.profilecovers.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ProfileFontMixin"],
+  "injectors": {"defaultRequire": 1}
+}

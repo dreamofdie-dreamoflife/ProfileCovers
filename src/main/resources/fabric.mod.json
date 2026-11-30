@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "profilecovers",
+  "version": "1.0.0",
+  "name": "Profile Covers",
+  "description": "Client-side profile covers for the FunTime resource pack.",
+  "environment": "client",
+  "entrypoints": {"client": ["dev.profilecovers.ProfileCovers"]},
+  "mixins": ["profilecovers.mixins.json"],
+  "depends": {"fabricloader": ">=0.16.10", "minecraft": "1.21.4", "java": ">=21", "fabric-api": "*"}
+}

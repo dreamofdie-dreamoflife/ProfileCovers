@@ -1,0 +1,596 @@
+[
+  {
+    "id": "animated-e4",
+    "frames": [
+      "0d3032479f2a7ee3cb6a43e9.png",
+      "886cb9e9ff49d1b4b77d793f.png",
+      "f1c48183712d7f413cb2c1d7.png",
+      "01145b46b706537b77612eda.png",
+      "aadab06677923a896ba11b47.png",
+      "9591726144d272646c718970.png",
+      "c1f5e2c36e69a391ac1f9ac6.png",
+      "31197600b5a4ca1e56c1cb33.png",
+      "8d93f007273d71338e0f256d.png",
+      "2652b6cee8425a648f0c1c6f.png",
+      "91dbd0a22849292bdf757999.png",
+      "15f649ec7104740fa34ce690.png",
+      "d8469fa1e3cd4bfc844a5ee8.png",
+      "a15f70bf3e8f0c8088f1d684.png",
+      "cff4e027337bbcc6fabad3eb.png",
+      "46927fafdf1a6e75e715c7ef.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "animated-e5",
+    "frames": [
+      "315931837652031bac1b2615.png",
+      "8aea509eab52ec41735075e6.png",
+      "686d3ddb5c31f741aecb9aa6.png",
+      "1fc6df51dcd4d6f59d6397a8.png",
+      "b5bf0962f294ee6c3a71e4b6.png",
+      "c59fd7b500e9ef7365588f92.png",
+      "5b6bd9faefabb9c32a85b5da.png",
+      "ba21565f12d6b7e672ae6ff8.png",
+      "0ee525e331cda47eb63d6bdb.png",
+      "8c3838eca452819ce674855d.png",
+      "ce7550634b6252a5e8b66ded.png",
+      "8fbf82e9540ef6d7b85ed3c6.png",
+      "d60a33cc23eb8f99378105e8.png",
+      "6fed0fc9fe701eb240c9463f.png",
+      "1ab3bbe8d2895183be204481.png",
+      "e27a4b900d0a634de186c8d9.png",
+      "ff2b407aaf3ff128b87f44f7.png",
+      "6ca44e95db6900823989563c.png",
+      "308e020b8c1ada849fde6123.png",
+      "572465f4ccb7b0e1c1315686.png",
+      "5ab84b2b2ebb6b268e912a70.png",
+      "c4297b2ee346d8354d024b91.png",
+      "423de30bd6b5c09ded9e8577.png",
+      "61a9a057ab0984bf1cfc05da.png",
+      "f7cce61fdaf4c5054e0cb908.png",
+      "1172fe3bcbba3d52ca8cc7c5.png",
+      "7b9d4283696e1a4e4d542fe0.png",
+      "43ba8a1182120de2bb2b51e0.png",
+      "527853170e38b87a5879b5ab.png",
+      "ac14a67eaab2301429df30a9.png",
+      "1bf1420c17aa837b7b45f5ac.png",
+      "bb274d510eff5cc157f27d33.png",
+      "82509f1f7e733d77e4acb605.png",
+      "bb40d580e176fb3d14a75969.png",
+      "4b99a1d3892d8174fbd1489a.png",
+      "b47b2d6ae93de98fbc71cf14.png",
+      "435c6fd29744eaa0919ca986.png",
+      "699b6b6c3b79b7b93f4d6e48.png",
+      "4aa9e58b9ee638165188530e.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "animated-e6",
+    "frames": [
+      "9d2866312671201b6db44031.png",
+      "059c79335f47435226391c0f.png",
+      "7d81b8086f9bc2c5f1478ef8.png",
+      "584f931a24959dc9b18b0ae8.png",
+      "4200c90e3e0af630a5ac1aec.png",
+      "e6de571f83d0dac9d4361d8f.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "animated-e7",
+    "frames": [
+      "3dc5bd240b7f082489307a90.png",
+      "5ab9d80049107c885c21f459.png",
+      "5cea1dcabaf72f152ce03836.png",
+      "31051d1cfa8401c00ecfc898.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "animated-e8",
+    "frames": [
+      "75b6f55c6ee5af69747a0a3d.png",
+      "2b638abd9d67b10cfd9a9b45.png",
+      "ef878e19ab2e960f43fd1b0b.png",
+      "4b7d8bbdfeaf0e32f11ae42b.png",
+      "9906e8e914f2678cdea8be7c.png",
+      "93b45e3810ec1bf0ce3e08ee.png",
+      "6609254ee691ae1565b7b6ec.png",
+      "b895c2c787cb379c0d309423.png",
+      "643f31a994b03d60102bff6b.png",
+      "5ad5aeec9f8278835c058ff4.png",
+      "56bf267247e1fadaa4a7de23.png",
+      "90c952950bee298ed5444971.png",
+      "da68f60cd47be0fb4698ec4e.png",
+      "5dedd12d1fc23da8d1e6e8d8.png",
+      "625b3ecbbbc86e742c04f3b1.png",
+      "ea58708a09f372f5e8b93a7b.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "00d8c32f5c52cf4ce37e0c6a",
+    "frames": [
+      "00d8c32f5c52cf4ce37e0c6a.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "02e84310d887ac4a1ca64342",
+    "frames": [
+      "02e84310d887ac4a1ca64342.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "0423cddeda539089a8b47a66",
+    "frames": [
+      "0423cddeda539089a8b47a66.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "06477d122e1320b0d8a418dc",
+    "frames": [
+      "06477d122e1320b0d8a418dc.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "091aaba94842d6972056bfe5",
+    "frames": [
+      "091aaba94842d6972056bfe5.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "0d430d9d794e81c419d96cc4",
+    "frames": [
+      "0d430d9d794e81c419d96cc4.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "0dc0dc7988c670edf4be8039",
+    "frames": [
+      "0dc0dc7988c670edf4be8039.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "0e5871438fb9a797114891f9",
+    "frames": [
+      "0e5871438fb9a797114891f9.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "11b65b8093db7498f3bf1e81",
+    "frames": [
+      "11b65b8093db7498f3bf1e81.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "13d72be75e42d38c2f0f4380",
+    "frames": [
+      "13d72be75e42d38c2f0f4380.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "192ac5635a517e4b7ca3e8aa",
+    "frames": [
+      "192ac5635a517e4b7ca3e8aa.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "1b6de5c1e1be35747a272140",
+    "frames": [
+      "1b6de5c1e1be35747a272140.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "1d0c4801422277efaee046c8",
+    "frames": [
+      "1d0c4801422277efaee046c8.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "21254510b3738609e3dd16a4",
+    "frames": [
+      "21254510b3738609e3dd16a4.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "24632cf9d755bafda2910118",
+    "frames": [
+      "24632cf9d755bafda2910118.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "25252dff3b98c78b7c93f06a",
+    "frames": [
+      "25252dff3b98c78b7c93f06a.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "259d100ed5bf8ee635edb959",
+    "frames": [
+      "259d100ed5bf8ee635edb959.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "2957784c85268622d6ada250",
+    "frames": [
+      "2957784c85268622d6ada250.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "2a4d40384ffb3ede72f6cf9d",
+    "frames": [
+      "2a4d40384ffb3ede72f6cf9d.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "3030b1ad0816dcb012450f6e",
+    "frames": [
+      "3030b1ad0816dcb012450f6e.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "31bc1d13e76347ffc2747e4e",
+    "frames": [
+      "31bc1d13e76347ffc2747e4e.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "42839862f7aa3ac0a8168dce",
+    "frames": [
+      "42839862f7aa3ac0a8168dce.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "4c37a3833e85851d385476f0",
+    "frames": [
+      "4c37a3833e85851d385476f0.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "4e1923ae5f1aecd5cbe5b2d9",
+    "frames": [
+      "4e1923ae5f1aecd5cbe5b2d9.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "4e70363217c04189bc6c918e",
+    "frames": [
+      "4e70363217c04189bc6c918e.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "5446e245adc5601adf07ef6a",
+    "frames": [
+      "5446e245adc5601adf07ef6a.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "593ff5297f47cd6d9df308e0",
+    "frames": [
+      "593ff5297f47cd6d9df308e0.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "5cec2eb7769374495c86a3a0",
+    "frames": [
+      "5cec2eb7769374495c86a3a0.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "6283bd48a75e850c97f97efa",
+    "frames": [
+      "6283bd48a75e850c97f97efa.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "63096dddbaa08bb6933fc4df",
+    "frames": [
+      "63096dddbaa08bb6933fc4df.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "686daeaf8e5215405c9f3318",
+    "frames": [
+      "686daeaf8e5215405c9f3318.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "69780d0b40aa9baad281a522",
+    "frames": [
+      "69780d0b40aa9baad281a522.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "6c2d84b6ea279935e7856d8b",
+    "frames": [
+      "6c2d84b6ea279935e7856d8b.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "75d58a0a1207668d64b0dcfd",
+    "frames": [
+      "75d58a0a1207668d64b0dcfd.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "7b9c9e8a8c3b82462102524e",
+    "frames": [
+      "7b9c9e8a8c3b82462102524e.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "829326f7e81b18c760c28dba",
+    "frames": [
+      "829326f7e81b18c760c28dba.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "837c708aee1ed2aa7fb4a7f0",
+    "frames": [
+      "837c708aee1ed2aa7fb4a7f0.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "86521b49102c68a0f6cd3ee2",
+    "frames": [
+      "86521b49102c68a0f6cd3ee2.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "95d5bfbd4f4c3f449cb9dad1",
+    "frames": [
+      "95d5bfbd4f4c3f449cb9dad1.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "95e10d9a1c43218fe5a175e5",
+    "frames": [
+      "95e10d9a1c43218fe5a175e5.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "9b9304eca425bc07afb17e55",
+    "frames": [
+      "9b9304eca425bc07afb17e55.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "9f9d097177cbdc6682e772e8",
+    "frames": [
+      "9f9d097177cbdc6682e772e8.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "a0a87196d64e34db80480e2f",
+    "frames": [
+      "a0a87196d64e34db80480e2f.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "aa3f379d0f31b8c93385bcfe",
+    "frames": [
+      "aa3f379d0f31b8c93385bcfe.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "ac120854ca2b8001c2cd3ee3",
+    "frames": [
+      "ac120854ca2b8001c2cd3ee3.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "af9635c8f6240fb5f90f6ca6",
+    "frames": [
+      "af9635c8f6240fb5f90f6ca6.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "b11069247101af36dfbf84b0",
+    "frames": [
+      "b11069247101af36dfbf84b0.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "b59c405c9e69a7c71024c6f9",
+    "frames": [
+      "b59c405c9e69a7c71024c6f9.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "ba0a449e5917e09b6693d461",
+    "frames": [
+      "ba0a449e5917e09b6693d461.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "bab00b6859cc416933f5c9fc",
+    "frames": [
+      "bab00b6859cc416933f5c9fc.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "bfc5d415b28a34d7ccd30b1e",
+    "frames": [
+      "bfc5d415b28a34d7ccd30b1e.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "c6147d60784393277ef4eead",
+    "frames": [
+      "c6147d60784393277ef4eead.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "c72f63004a2fa1c1786b23a7",
+    "frames": [
+      "c72f63004a2fa1c1786b23a7.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "c858d46c39e838e21e549a10",
+    "frames": [
+      "c858d46c39e838e21e549a10.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "ca5f3b4ff8108f9c12a1c0a8",
+    "frames": [
+      "ca5f3b4ff8108f9c12a1c0a8.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "cac959fd57854f3c1b58fbdd",
+    "frames": [
+      "cac959fd57854f3c1b58fbdd.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "cc941b229182b9d17764a2cb",
+    "frames": [
+      "cc941b229182b9d17764a2cb.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "d2970a7a15925c3cb9378d0b",
+    "frames": [
+      "d2970a7a15925c3cb9378d0b.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "d2d5cf4ebc52dd8dfc4498c5",
+    "frames": [
+      "d2d5cf4ebc52dd8dfc4498c5.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "d38522759c5247dc64e1b3e7",
+    "frames": [
+      "d38522759c5247dc64e1b3e7.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "d719ee2a3427ccafb690fffc",
+    "frames": [
+      "d719ee2a3427ccafb690fffc.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "d748a08ac7dac749f3b194b6",
+    "frames": [
+      "d748a08ac7dac749f3b194b6.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "d9373d222756a78ad9972b6e",
+    "frames": [
+      "d9373d222756a78ad9972b6e.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "db20c550fedad07757c1cb21",
+    "frames": [
+      "db20c550fedad07757c1cb21.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "e12689543d4b76b644a0666f",
+    "frames": [
+      "e12689543d4b76b644a0666f.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "e9dcaad7487695d1af8da91b",
+    "frames": [
+      "e9dcaad7487695d1af8da91b.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "ef9c343ac5bb899b07747e94",
+    "frames": [
+      "ef9c343ac5bb899b07747e94.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "f5c2804fc910dbfc365cd173",
+    "frames": [
+      "f5c2804fc910dbfc365cd173.png"
+    ],
+    "frameMillis": 100
+  },
+  {
+    "id": "f68ad029f4a82afc9f9d8f93",
+    "frames": [
+      "f68ad029f4a82afc9f9d8f93.png"
+    ],
+    "frameMillis": 100
+  }
+]
