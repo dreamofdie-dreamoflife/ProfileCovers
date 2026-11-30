@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "profilecovers",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "name": "Profile Covers",
   "description": "Client-side profile covers for the FunTime resource pack.",
   "environment": "client",

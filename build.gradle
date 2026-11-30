@@ -2,7 +2,7 @@ plugins {
     id 'fabric-loom' version '1.14.10'
 }
 
-version = '1.0.3+1.21.4'
+version = '1.0.4+1.21.4'
 group = 'dev.profilecovers'
 
 dependencies {
