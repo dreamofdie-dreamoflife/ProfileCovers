@@ -22,6 +22,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import org.slf4j.LoggerFactory;
 import java.util.zip.ZipInputStream;
 
 public final class Catalog {
@@ -32,7 +33,7 @@ public final class Catalog {
     private static final ExecutorService DOWNLOADS = downloadPool(4);
     private static final ExecutorService PREFETCH = downloadPool(2);
     private static final Map<String, CompletableFuture<byte[]>> IMAGES = new ConcurrentHashMap<>();
-    private static final Map<String, CompletableFuture<Map<String, byte[]>>> ANIMATIONS = new ConcurrentHashMap<>();
+    private static final Map<String, CompletableFuture<Map<String, FrameData>>> ANIMATIONS = new ConcurrentHashMap<>();
     private static final Map<String, Identifier> TEXTURES = new HashMap<>();
     private static final Gson JSON = new Gson();
     static volatile List<Cover> covers = List.of();
@@ -40,6 +41,8 @@ public final class Catalog {
     static volatile boolean failed;
 
     private Catalog() {}
+
+    private record FrameData(byte[] color, byte[] alpha) {}
 
     private static ExecutorService downloadPool(int threads) {
         return Executors.newFixedThreadPool(threads, task -> {
@@ -94,32 +97,43 @@ public final class Catalog {
                 .supplyAsync(() -> fetch("covers-restored/" + key, 1_000_000), DOWNLOADS));
     }
 
-    private static CompletableFuture<Map<String, byte[]>> animation(Cover cover) {
+    private static CompletableFuture<Map<String, FrameData>> animation(Cover cover) {
         return ANIMATIONS.computeIfAbsent(cover.id, key -> {
-            CompletableFuture<Map<String, byte[]>> pending = CompletableFuture
+            CompletableFuture<Map<String, FrameData>> pending = CompletableFuture
                     .supplyAsync(() -> readAnimation(cover), PREFETCH);
             pending.whenComplete((frames, error) -> {
-                if (error != null) CompletableFuture.delayedExecutor(4, TimeUnit.SECONDS)
-                        .execute(() -> ANIMATIONS.remove(key, pending));
+                if (error != null) {
+                    LoggerFactory.getLogger("ProfileCovers").warn("Could not load animation {}", key, error);
+                    CompletableFuture.delayedExecutor(4, TimeUnit.SECONDS)
+                            .execute(() -> ANIMATIONS.remove(key, pending));
+                }
             });
             return pending;
         });
     }
 
-    private static Map<String, byte[]> readAnimation(Cover cover) {
-        byte[] zip = fetch("animations/" + cover.id + ".zip", 32_000_000);
-        Map<String, byte[]> frames = new HashMap<>();
+    private static Map<String, FrameData> readAnimation(Cover cover) {
+        byte[] zip = fetch("animations/" + cover.id + "-compact.zip", 16_000_000);
+        Map<String, byte[]> entries = new HashMap<>();
         try (ZipInputStream input = new ZipInputStream(new ByteArrayInputStream(zip))) {
             for (var entry = input.getNextEntry(); entry != null; entry = input.getNextEntry()) {
                 String name = entry.getName();
-                if (!cover.frames.contains(name) || frames.containsKey(name)) {
+                int suffix = name.lastIndexOf('.');
+                if (suffix < 0 || !cover.frames.contains(name.substring(0, suffix))
+                        || !(name.endsWith(".jpg") || name.endsWith(".alpha")) || entries.containsKey(name)) {
                     throw new IOException("Unexpected animation frame: " + name);
                 }
                 byte[] data = input.readNBytes(1_000_001);
                 if (data.length > 1_000_000) throw new IOException("Animation frame exceeds limit");
-                frames.put(name, data);
+                entries.put(name, data);
             }
-            if (frames.size() != cover.frames.size()) throw new IOException("Incomplete animation");
+            Map<String, FrameData> frames = new HashMap<>();
+            for (String name : cover.frames) {
+                byte[] color = entries.get(name + ".jpg");
+                byte[] alpha = entries.get(name + ".alpha");
+                if (color == null || alpha == null) throw new IOException("Incomplete animation");
+                frames.put(name, new FrameData(color, alpha));
+            }
             return frames;
         } catch (IOException e) {
             throw new IllegalStateException(e);
@@ -137,19 +151,20 @@ public final class Catalog {
         if (cover.frames.size() > 1) {
             var pending = animation(cover);
             if (pending.isDone() && !pending.isCompletedExceptionally()) {
-                Map<String, byte[]> frames = pending.getNow(null);
+                Map<String, FrameData> frames = pending.getNow(null);
                 if (frames != null) {
                     String name = cover.frame(millis);
-                    Identifier id = texture(name, frames.get(name));
+                    FrameData frame = frames.get(name);
+                    Identifier id = texture(name, frame.color, frame.alpha);
                     if (id != null) return id;
                 }
             }
         }
         var pending = request(first);
-        return texture(first, pending.isDone() && !pending.isCompletedExceptionally() ? pending.getNow(null) : null);
+        return texture(first, pending.isDone() && !pending.isCompletedExceptionally() ? pending.getNow(null) : null, null);
     }
 
-    private static Identifier texture(String name, byte[] data) {
+    private static Identifier texture(String name, byte[] data, byte[] mask) {
         Identifier existing = TEXTURES.get(name);
         if (existing != null || data == null) return existing;
         try {
@@ -157,6 +172,23 @@ public final class Catalog {
             if (image.getWidth() != TEXTURE_WIDTH || image.getHeight() != TEXTURE_HEIGHT) {
                 image.close();
                 return null;
+            }
+            if (mask != null) {
+                try (NativeImage alpha = NativeImage.read(mask)) {
+                    if (alpha.getWidth() != TEXTURE_WIDTH || alpha.getHeight() != TEXTURE_HEIGHT) {
+                        throw new IOException("Invalid alpha size");
+                    }
+                    for (int y = 0; y < TEXTURE_HEIGHT; y++) {
+                        for (int x = 0; x < TEXTURE_WIDTH; x++) {
+                            int opacity = alpha.getColorArgb(x, y) & 255;
+                            int color = image.getColorArgb(x, y) & 0xffffff;
+                            image.setColorArgb(x, y, color | (opacity << 24));
+                        }
+                    }
+                } catch (IOException | RuntimeException e) {
+                    image.close();
+                    throw e;
+                }
             }
             Identifier id = Identifier.of("profilecovers", "remote/" + name);
             var texture = new NativeImageBackedTexture(image);
