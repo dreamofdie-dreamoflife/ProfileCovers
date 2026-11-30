@@ -45,9 +45,8 @@ public abstract class ProfileFontMixin {
         }
         try {
             byte[] bytes = Catalog.pixels(frame);
-            if (bytes == null) bytes = Catalog.pixels(cover.frames().getFirst());
             if (bytes == null) return;
-            boolean exactFrame = Catalog.pixels(frame) != null;
+            if (bytes == null) return;
             try (NativeImage image = NativeImage.read(bytes)) {
                 if (image.getWidth() != 256 || image.getHeight() != 256) return;
                 BakedGlyph baked = bake(new RenderableGlyph() {
@@ -58,7 +57,7 @@ public abstract class ProfileFontMixin {
                     public boolean hasColor() { return true; }
                     public void upload(int x, int y) { image.upload(0, x, y, 0, 0, 176, 90, false); }
                 });
-                if (exactFrame) profilecovers$frames.put(frame, baked);
+                profilecovers$frames.put(frame, baked);
                 cir.setReturnValue(baked);
             }
         } catch (IOException | RuntimeException ignored) {
@@ -66,3 +65,4 @@ public abstract class ProfileFontMixin {
         }
     }
 }
+

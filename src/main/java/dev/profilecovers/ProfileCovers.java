@@ -17,14 +17,15 @@ import java.nio.file.Path;
 public final class ProfileCovers implements ClientModInitializer {
     private static final Path CONFIG = FabricLoader.getInstance().getConfigDir().resolve("profilecovers").resolve("config.json");
     private static final Gson JSON = new Gson();
+    private record Settings(String selected) {}
     public static volatile String selected = "";
 
     @Override
     public void onInitializeClient() {
         try {
             if (Files.isRegularFile(CONFIG)) {
-                String value = JSON.fromJson(Files.readString(CONFIG), String.class);
-                if (value != null) selected = value;
+                Settings settings = JSON.fromJson(Files.readString(CONFIG), Settings.class);
+                if (settings != null && settings.selected() != null) selected = settings.selected();
             }
         } catch (IOException | RuntimeException e) {
             LoggerFactory.getLogger("ProfileCovers").warn("Unable to read selection", e);
@@ -45,10 +46,11 @@ public final class ProfileCovers implements ClientModInitializer {
         selected = id;
         try {
             Files.createDirectories(CONFIG.getParent());
-            Files.writeString(CONFIG, JSON.toJson(id));
+            Files.writeString(CONFIG, JSON.toJson(new Settings(id)));
         } catch (IOException e) {
             LoggerFactory.getLogger("ProfileCovers").warn("Unable to save selection", e);
         }
     }
 }
+
 
