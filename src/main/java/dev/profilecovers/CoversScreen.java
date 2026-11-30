@@ -4,7 +4,6 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.Util;
 import net.minecraft.util.math.RotationAxis;
 import org.lwjgl.glfw.GLFW;
@@ -13,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 final class CoversScreen extends Screen {
-    private static final Identifier FONT = Identifier.of("profilecovers", "comfortaa");
+    private static final float FONT_SIZE = 20f;
     private static final int WIDTH = 460;
     private static final int HEIGHT = 250;
     private static final int SIDEBAR = 112;
@@ -172,14 +171,10 @@ final class CoversScreen extends Screen {
     private void label(DrawContext ctx, String text, int x, int y, int color) {
         if (alpha <= 0.04f) return;
         ctx.getMatrices().push();
-        ctx.getMatrices().translate(x, y + 3, 0);
+        ctx.getMatrices().translate(x, y + 9, 0);
         ctx.getMatrices().scale(0.5f, 0.5f, 1);
-        ctx.drawText(textRenderer, styled(text), 0, 0, faded(color), false);
+        GalleryFont.get().draw(ctx, text, 0, 0, FONT_SIZE, faded(color));
         ctx.getMatrices().pop();
-    }
-
-    private static Text styled(String text) {
-        return Text.literal(text).styled(style -> style.withFont(FONT));
     }
 
     private void button(DrawContext ctx, String text, int x, int y, int w, int h,
@@ -189,7 +184,7 @@ final class CoversScreen extends Screen {
         rounded(ctx, x + 1, y + 1, w - 2, h - 2, 6,
                 faded(active ? WHITE : BLACK));
         if (!active) rounded(ctx, x + 1, y + 1, w - 2, h - 2, 6, faded(white(18 + Math.round(28 * hover))));
-        label(ctx, text, x + (w - textRenderer.getWidth(styled(text)) / 2) / 2, y + (h - 11) / 2,
+        label(ctx, text, x + (w - Math.round(GalleryFont.get().width(text, FONT_SIZE) / 2)) / 2, y + (h - 11) / 2,
                 active ? BLACK : WHITE);
     }
 
