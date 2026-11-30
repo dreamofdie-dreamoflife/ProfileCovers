@@ -22,6 +22,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class Catalog {
+    static final int TEXTURE_WIDTH = 528;
+    static final int TEXTURE_HEIGHT = 270;
     private static final String BASE = "https://raw.githubusercontent.com/dreamofdie-dreamoflife/ProfileCovers/main/";
     private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8)).build();
     private static final ExecutorService DOWNLOADS = Executors.newFixedThreadPool(5, job -> {
@@ -79,10 +81,10 @@ public final class Catalog {
 
     private static CompletableFuture<byte[]> request(String name) {
         return IMAGES.computeIfAbsent(name, key ->
-                CompletableFuture.supplyAsync(() -> fetch("covers/" + key, 512_000), DOWNLOADS));
+                CompletableFuture.supplyAsync(() -> fetch("covers-hd/" + key, 1_000_000), DOWNLOADS));
     }
 
-    public static byte[] pixels(String name) {
+    private static byte[] pixels(String name) {
         return request(name).getNow(null);
     }
 
@@ -91,14 +93,14 @@ public final class Catalog {
         refresh();
     }
 
-    static Identifier texture(String name) {
+    public static Identifier texture(String name) {
         Identifier existing = TEXTURES.get(name);
         if (existing != null) return existing;
         try {
             byte[] data = pixels(name);
             if (data == null) return null;
             NativeImage image = NativeImage.read(data);
-            if (image.getWidth() != 256 || image.getHeight() != 256) {
+            if (image.getWidth() != TEXTURE_WIDTH || image.getHeight() != TEXTURE_HEIGHT) {
                 image.close();
                 return null;
             }

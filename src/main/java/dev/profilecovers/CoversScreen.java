@@ -160,7 +160,8 @@ final class CoversScreen extends Screen {
             rounded(ctx, x + 4, drawY + 4, 92, 47, 4, faded(white(15)));
         } else {
             ctx.drawTexture(RenderLayer::getGuiTextured, frame, x + 4, drawY + 4,
-                    0, 1, 92, 47, 176, 89, 256, 256, faded(WHITE));
+                    0, 3, 92, 47, Catalog.TEXTURE_WIDTH, Catalog.TEXTURE_HEIGHT - 3,
+                    Catalog.TEXTURE_WIDTH, Catalog.TEXTURE_HEIGHT, faded(WHITE));
         }
         if (animated) label(ctx, "Анимация", x + 6, drawY + 54, active ? WHITE : MUTED);
         if (active) {
