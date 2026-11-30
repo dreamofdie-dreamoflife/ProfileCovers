@@ -3,7 +3,8 @@ package dev.profilecovers;
 import com.google.gson.Gson;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.texture.NativeImage;
-import net.minecraft.client.texture.NativeImageBackedTexture;
+import net.minecraft.client.texture.AbstractTexture;
+import com.mojang.blaze3d.platform.TextureUtil;
 import net.minecraft.util.Identifier;
 
 import javax.imageio.ImageIO;
@@ -168,16 +169,16 @@ public final class Catalog {
     private static Identifier texture(String name, byte[] data, byte[] mask) {
         Identifier existing = TEXTURES.get(name);
         if (existing != null || data == null) return existing;
-        try {
-            NativeImage image = mask == null ? NativeImage.read(data) : decodeFrame(data, mask);
+        try (NativeImage image = mask == null ? NativeImage.read(data) : decodeFrame(data, mask)) {
             if (image.getWidth() != TEXTURE_WIDTH || image.getHeight() != TEXTURE_HEIGHT) {
-                image.close();
                 return null;
             }
             Identifier id = Identifier.of("profilecovers", "remote/" + name);
-            var texture = new NativeImageBackedTexture(image);
-            MinecraftClient.getInstance().getTextureManager().registerTexture(id, texture);
+            var texture = new AbstractTexture() {};
+            TextureUtil.prepareImage(texture.getGlId(), image.getWidth(), image.getHeight());
+            image.upload(0, 0, 0, false);
             texture.setFilter(true, false);
+            MinecraftClient.getInstance().getTextureManager().registerTexture(id, texture);
             TEXTURES.put(name, id);
             return id;
         } catch (IOException | RuntimeException ignored) {
