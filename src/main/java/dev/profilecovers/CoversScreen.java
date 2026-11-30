@@ -150,17 +150,12 @@ final class CoversScreen extends Screen {
         rounded(ctx, x + 1, drawY + 1, CARD_WIDTH - 2, CARD_HEIGHT - 2, 7,
                 faded(white(14 + Math.round(14 * hover))));
         boolean animated = cover.frames().size() > 1;
-        var frame = Catalog.texture(cover.frames().getFirst());
-        if (animated && (hot || active)) {
-            Catalog.preload(cover);
-            var next = Catalog.texture(cover.frame(now));
-            if (next != null) frame = next;
-        }
+        var frame = Catalog.texture(cover, now);
         if (frame == null) {
             rounded(ctx, x + 4, drawY + 4, 92, 47, 4, faded(white(15)));
         } else {
             ctx.drawTexture(RenderLayer::getGuiTextured, frame, x + 4, drawY + 4,
-                    0, 3, 92, 47, Catalog.TEXTURE_WIDTH, Catalog.TEXTURE_HEIGHT - 3,
+                    0, 4, 92, 47, Catalog.TEXTURE_WIDTH, Catalog.TEXTURE_HEIGHT - 4,
                     Catalog.TEXTURE_WIDTH, Catalog.TEXTURE_HEIGHT, faded(WHITE));
         }
         if (animated) label(ctx, "Анимация", x + 6, drawY + 54, active ? WHITE : MUTED);

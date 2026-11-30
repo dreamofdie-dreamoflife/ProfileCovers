@@ -29,8 +29,7 @@ public abstract class ProfileFontMixin {
         if ((codepoint != 'B' && codepoint != 'E') || !PROFILE_FONT.equals(id)) return;
         Catalog.Cover cover = Catalog.active();
         if (cover == null) return;
-        Identifier texture = Catalog.texture(cover.frame(Util.getMeasuringTimeMs()));
-        if (texture == null) texture = Catalog.texture(cover.frames().getFirst());
+        Identifier texture = Catalog.texture(cover, Util.getMeasuringTimeMs());
         if (texture == null) return;
         cir.setReturnValue(profilecovers$frames.computeIfAbsent(texture, frame ->
                 new BakedGlyph(TextRenderLayerSet.of(frame), 0, 1, 0, 1, 0, 176, -6, 84)));
