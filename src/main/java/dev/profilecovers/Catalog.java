@@ -168,13 +168,13 @@ public final class Catalog {
         Identifier existing = TEXTURES.get(name);
         if (existing != null || data == null) return existing;
         try {
-            NativeImage image = NativeImage.read(data);
+            NativeImage image = NativeImage.read(NativeImage.Format.RGBA, new ByteArrayInputStream(data));
             if (image.getWidth() != TEXTURE_WIDTH || image.getHeight() != TEXTURE_HEIGHT) {
                 image.close();
                 return null;
             }
             if (mask != null) {
-                try (NativeImage alpha = NativeImage.read(mask)) {
+                try (NativeImage alpha = NativeImage.read(NativeImage.Format.RGBA, new ByteArrayInputStream(mask))) {
                     if (alpha.getWidth() != TEXTURE_WIDTH || alpha.getHeight() != TEXTURE_HEIGHT) {
                         throw new IOException("Invalid alpha size");
                     }
