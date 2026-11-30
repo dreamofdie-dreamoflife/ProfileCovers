@@ -19,6 +19,11 @@ public final class ProfileCovers implements ClientModInitializer {
     private static final Gson JSON = new Gson();
     private record Settings(String selected) {}
     public static volatile String selected = "";
+    private static KeyBinding openKey;
+
+    static boolean isGalleryKey(int key, int scanCode) {
+        return openKey != null && openKey.matchesKey(key, scanCode);
+    }
 
     @Override
     public void onInitializeClient() {
@@ -31,11 +36,11 @@ public final class ProfileCovers implements ClientModInitializer {
             LoggerFactory.getLogger("ProfileCovers").warn("Unable to read selection", e);
         }
 
-        KeyBinding open = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+        openKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.profilecovers.open", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F8,
                 "key.categories.profilecovers"));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (open.wasPressed()) {
+            while (openKey.wasPressed()) {
                 if (client.currentScreen == null) client.setScreen(new CoversScreen());
             }
         });
