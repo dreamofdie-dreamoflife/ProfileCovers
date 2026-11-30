@@ -26,11 +26,8 @@ public final class Catalog {
     static final int TEXTURE_HEIGHT = 270;
     private static final String BASE = "https://raw.githubusercontent.com/dreamofdie-dreamoflife/ProfileCovers/main/";
     private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8)).build();
-    private static final ExecutorService DOWNLOADS = Executors.newFixedThreadPool(5, job -> {
-        Thread thread = new Thread(job, "Profile Covers");
-        thread.setDaemon(true);
-        return thread;
-    });
+    private static final ExecutorService DOWNLOADS = downloadPool(4);
+    private static final ExecutorService PREFETCH = downloadPool(2);
     private static final Map<String, CompletableFuture<byte[]>> IMAGES = new ConcurrentHashMap<>();
     private static final Map<String, Identifier> TEXTURES = new HashMap<>();
     private static final Gson JSON = new Gson();
@@ -39,6 +36,14 @@ public final class Catalog {
     static volatile boolean failed;
 
     private Catalog() {}
+
+    private static ExecutorService downloadPool(int threads) {
+        return Executors.newFixedThreadPool(threads, task -> {
+            Thread thread = new Thread(task, "Profile Covers");
+            thread.setDaemon(true);
+            return thread;
+        });
+    }
 
     public record Cover(String id, List<String> frames, int frameMillis) {
         public String frame(long millis) {
@@ -76,16 +81,19 @@ public final class Catalog {
     }
 
     static void preload(Cover cover) {
-        cover.frames.forEach(Catalog::request);
+        request(cover.frames.getFirst(), DOWNLOADS);
+        for (int i = 1; i < cover.frames.size(); i++) {
+            request(cover.frames.get(i), PREFETCH);
+        }
     }
 
-    private static CompletableFuture<byte[]> request(String name) {
+    private static CompletableFuture<byte[]> request(String name, ExecutorService executor) {
         return IMAGES.computeIfAbsent(name, key ->
-                CompletableFuture.supplyAsync(() -> fetch("covers-hd/" + key, 1_000_000), DOWNLOADS));
+                CompletableFuture.supplyAsync(() -> fetch("covers-hd/" + key, 1_000_000), executor));
     }
 
     private static byte[] pixels(String name) {
-        return request(name).getNow(null);
+        return request(name, DOWNLOADS).getNow(null);
     }
 
     static void retry() {
