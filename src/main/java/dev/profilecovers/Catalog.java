@@ -6,6 +6,7 @@ import net.minecraft.client.texture.NativeImage;
 import net.minecraft.client.texture.NativeImageBackedTexture;
 import net.minecraft.util.Identifier;
 
+import javax.imageio.ImageIO;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.URI;
@@ -168,27 +169,10 @@ public final class Catalog {
         Identifier existing = TEXTURES.get(name);
         if (existing != null || data == null) return existing;
         try {
-            NativeImage image = NativeImage.read(NativeImage.Format.RGBA, new ByteArrayInputStream(data));
+            NativeImage image = mask == null ? NativeImage.read(data) : decodeFrame(data, mask);
             if (image.getWidth() != TEXTURE_WIDTH || image.getHeight() != TEXTURE_HEIGHT) {
                 image.close();
                 return null;
-            }
-            if (mask != null) {
-                try (NativeImage alpha = NativeImage.read(NativeImage.Format.RGBA, new ByteArrayInputStream(mask))) {
-                    if (alpha.getWidth() != TEXTURE_WIDTH || alpha.getHeight() != TEXTURE_HEIGHT) {
-                        throw new IOException("Invalid alpha size");
-                    }
-                    for (int y = 0; y < TEXTURE_HEIGHT; y++) {
-                        for (int x = 0; x < TEXTURE_WIDTH; x++) {
-                            int opacity = alpha.getColorArgb(x, y) & 255;
-                            int color = image.getColorArgb(x, y) & 0xffffff;
-                            image.setColorArgb(x, y, color | (opacity << 24));
-                        }
-                    }
-                } catch (IOException | RuntimeException e) {
-                    image.close();
-                    throw e;
-                }
             }
             Identifier id = Identifier.of("profilecovers", "remote/" + name);
             var texture = new NativeImageBackedTexture(image);
@@ -199,6 +183,26 @@ public final class Catalog {
         } catch (IOException | RuntimeException ignored) {
             return null;
         }
+    }
+
+    private static NativeImage decodeFrame(byte[] data, byte[] mask) throws IOException {
+        var color = ImageIO.read(new ByteArrayInputStream(data));
+        var alpha = ImageIO.read(new ByteArrayInputStream(mask));
+        if (color == null || alpha == null || color.getWidth() != TEXTURE_WIDTH
+                || color.getHeight() != TEXTURE_HEIGHT || alpha.getWidth() != TEXTURE_WIDTH
+                || alpha.getHeight() != TEXTURE_HEIGHT) {
+            throw new IOException("Invalid animation frame dimensions");
+        }
+        int[] pixels = color.getRGB(0, 0, TEXTURE_WIDTH, TEXTURE_HEIGHT, null, 0, TEXTURE_WIDTH);
+        int[] opacity = alpha.getRaster().getSamples(0, 0, TEXTURE_WIDTH, TEXTURE_HEIGHT, 0, (int[]) null);
+        NativeImage result = new NativeImage(TEXTURE_WIDTH, TEXTURE_HEIGHT, false);
+        for (int y = 0; y < TEXTURE_HEIGHT; y++) {
+            for (int x = 0; x < TEXTURE_WIDTH; x++) {
+                int index = y * TEXTURE_WIDTH + x;
+                result.setColorArgb(x, y, (pixels[index] & 0xffffff) | (opacity[index] << 24));
+            }
+        }
+        return result;
     }
 
     private static byte[] fetch(String path, int limit) {
