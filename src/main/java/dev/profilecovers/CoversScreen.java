@@ -24,8 +24,9 @@ final class CoversScreen extends Screen {
     private static final int CARD_WIDTH = 100;
     private static final int CARD_HEIGHT = 68;
     private static final int GAP = 8;
-    private static final int INK = 0xfff5f5f5;
-    private static final int MUTED = 0xffb3b3b3;
+    private static final int BLACK = 0xff000000;
+    private static final int WHITE = 0xffffffff;
+    private static final int MUTED = 0xb3ffffff;
 
     private final Map<String, Float> hovers = new HashMap<>();
     private long lastFrame = Util.getMeasuringTimeMs();
@@ -61,7 +62,7 @@ final class CoversScreen extends Screen {
         top = (height - HEIGHT * scale) * 0.5f;
         double mx = (mouseX - left) / scale;
         double my = (mouseY - top) / scale;
-        ctx.fillGradient(0, 0, width, height, faded(0xff0d0d0d), faded(0xff080808));
+        ctx.fill(0, 0, width, height, faded(BLACK));
         ctx.getMatrices().push();
         ctx.getMatrices().translate(left, top, 0);
         ctx.getMatrices().scale(scale, scale, 1);
@@ -74,25 +75,25 @@ final class CoversScreen extends Screen {
 
     private void panel(DrawContext ctx, int x, int w) {
         rounded(ctx, x + 1, 4, w, HEIGHT, 14, faded(0x77000000));
-        rounded(ctx, x, 0, w, HEIGHT, 14, faded(0xff494949));
-        rounded(ctx, x + 1, 1, w - 2, HEIGHT - 2, 13, faded(0xff191919));
+        rounded(ctx, x, 0, w, HEIGHT, 14, faded(white(70)));
+        rounded(ctx, x + 1, 1, w - 2, HEIGHT - 2, 13, faded(BLACK));
     }
 
     private void drawSidebar(DrawContext ctx, double mx, double my) {
-        rounded(ctx, 13, 15, 8, 8, 4, faded(INK));
-        label(ctx, "Profile Covers", 27, 14, INK);
+        rounded(ctx, 13, 15, 8, 8, 4, faded(WHITE));
+        label(ctx, "Profile Covers", 27, 14, WHITE);
         label(ctx, Catalog.covers.size() + " обложек", 27, 27, MUTED);
-        rounded(ctx, 8, 48, 96, 23, 7, faded(0xff323232));
-        rounded(ctx, 3, 53, 2, 13, 1, faded(INK));
-        rounded(ctx, 16, 54, 12, 10, 2, faded(0xffdddddd));
-        ctx.fill(18, 56, 26, 62, faded(0xff3c3c3c));
-        label(ctx, "Обложки", 34, 54, INK);
+        rounded(ctx, 8, 48, 96, 23, 7, faded(white(38)));
+        rounded(ctx, 3, 53, 2, 13, 1, faded(WHITE));
+        rounded(ctx, 16, 54, 12, 10, 2, faded(WHITE));
+        ctx.fill(18, 56, 26, 62, faded(BLACK));
+        label(ctx, "Обложки", 34, 54, WHITE);
         button(ctx, "Стандартная", 8, 218, 96, 23, mx, my, ProfileCovers.selected.isEmpty());
     }
 
     private void drawGallery(DrawContext ctx, long now, double mx, double my) {
-        label(ctx, "Обложки профиля", GRID, 13, INK);
-        rounded(ctx, GRID, 32, Math.max(1, Math.round(22 * alpha)), 2, 1, faded(INK));
+        label(ctx, "Обложки профиля", GRID, 13, WHITE);
+        rounded(ctx, GRID, 32, Math.max(1, Math.round(22 * alpha)), 2, 1, faded(WHITE));
         button(ctx, "Обновить", 367, 10, 81, 22, mx, my, false);
 
         var covers = Catalog.covers;
@@ -118,7 +119,7 @@ final class CoversScreen extends Screen {
             int track = GRID_BOTTOM - GRID_TOP;
             int thumb = Math.max(18, Math.round(track * track / (track + max)));
             int pos = GRID_TOP + Math.round((track - thumb) * scroll / max);
-            rounded(ctx, 453, pos, 2, thumb, 1, faded(0xff979797));
+            rounded(ctx, 453, pos, 2, thumb, 1, faded(white(150)));
         }
     }
 
@@ -127,9 +128,11 @@ final class CoversScreen extends Screen {
         float hover = hover(cover.id(), hot);
         int drawY = y - Math.round(hover * 2);
         rounded(ctx, x, drawY, CARD_WIDTH, CARD_HEIGHT, 8,
-                faded(active ? INK : gray(62 + Math.round(40 * hover))));
+                faded(active ? WHITE : white(55 + Math.round(83 * hover))));
         rounded(ctx, x + 1, drawY + 1, CARD_WIDTH - 2, CARD_HEIGHT - 2, 7,
-                faded(gray(36 + Math.round(13 * hover))));
+                faded(BLACK));
+        rounded(ctx, x + 1, drawY + 1, CARD_WIDTH - 2, CARD_HEIGHT - 2, 7,
+                faded(white(14 + Math.round(14 * hover))));
         boolean animated = cover.frames().size() > 1;
         var frame = Catalog.texture(cover.frames().getFirst());
         if (animated && (hot || active)) {
@@ -138,19 +141,24 @@ final class CoversScreen extends Screen {
             if (next != null) frame = next;
         }
         if (frame == null) {
-            rounded(ctx, x + 4, drawY + 4, 92, 47, 4, faded(0xff171717));
+            rounded(ctx, x + 4, drawY + 4, 92, 47, 4, faded(white(15)));
         } else {
             ctx.drawTexture(RenderLayer::getGuiTextured, frame, x + 4, drawY + 4,
-                    0, 1, 92, 47, 176, 89, 256, 256, faded(INK));
+                    0, 1, 92, 47, 176, 89, 256, 256, faded(WHITE));
         }
-        if (animated) label(ctx, "Анимация", x + 6, drawY + 54, active ? INK : MUTED);
+        if (animated) label(ctx, "Анимация", x + 6, drawY + 54, active ? WHITE : MUTED);
         if (active) {
-            rounded(ctx, x + 88, drawY + 56, 5, 5, 2, faded(INK));
+            rounded(ctx, x + 88, drawY + 56, 5, 5, 2, faded(WHITE));
         }
     }
 
     private void label(DrawContext ctx, String text, int x, int y, int color) {
-        if (alpha > 0.04f) ctx.drawText(textRenderer, styled(text), x, y, faded(color), false);
+        if (alpha <= 0.04f) return;
+        ctx.getMatrices().push();
+        ctx.getMatrices().translate(x, y, 0);
+        ctx.getMatrices().scale(0.5f, 0.5f, 1);
+        ctx.drawText(textRenderer, styled(text), 0, 0, faded(color), false);
+        ctx.getMatrices().pop();
     }
 
     private static Text styled(String text) {
@@ -160,22 +168,16 @@ final class CoversScreen extends Screen {
     private void button(DrawContext ctx, String text, int x, int y, int w, int h,
                         double mx, double my, boolean active) {
         float hover = hover(text, inside(mx, my, x, y, w, h));
-        rounded(ctx, x, y, w, h, 7, faded(active ? 0xff949494 : gray(63 + Math.round(25 * hover))));
+        rounded(ctx, x, y, w, h, 7, faded(active ? WHITE : white(70 + Math.round(55 * hover))));
         rounded(ctx, x + 1, y + 1, w - 2, h - 2, 6,
-                faded(active ? 0xffeeeeee : gray(39 + Math.round(21 * hover))));
-        label(ctx, text, x + (w - textRenderer.getWidth(styled(text))) / 2, y + (h - 11) / 2,
-                active ? 0xff171717 : INK);
+                faded(active ? WHITE : BLACK));
+        if (!active) rounded(ctx, x + 1, y + 1, w - 2, h - 2, 6, faded(white(18 + Math.round(28 * hover))));
+        label(ctx, text, x + (w - textRenderer.getWidth(styled(text)) / 2) / 2, y + (h - 11) / 2,
+                active ? BLACK : WHITE);
     }
 
     private static void rounded(DrawContext ctx, int x, int y, int w, int h, int radius, int color) {
-        radius = Math.min(radius, Math.min(w, h) / 2);
-        ctx.fill(x, y + radius, x + w, y + h - radius, color);
-        for (int row = 0; row < radius; row++) {
-            double dy = radius - row - 0.5;
-            int inset = (int) Math.round(radius - Math.sqrt(radius * radius - dy * dy));
-            ctx.fill(x + inset, y + row, x + w - inset, y + row + 1, color);
-            ctx.fill(x + inset, y + h - row - 1, x + w - inset, y + h - row, color);
-        }
+        SmoothShape.draw(ctx, x, y, w, h, radius, color);
     }
 
     private float hover(String id, boolean hot) {
@@ -189,8 +191,8 @@ final class CoversScreen extends Screen {
         return (Math.round((color >>> 24) * alpha) << 24) | (color & 0x00ffffff);
     }
 
-    private static int gray(int value) {
-        return 0xff000000 | value * 0x010101;
+    private static int white(int opacity) {
+        return (opacity << 24) | 0x00ffffff;
     }
 
     private static float unit(float value) {

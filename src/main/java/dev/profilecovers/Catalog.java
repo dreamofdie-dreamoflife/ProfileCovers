@@ -102,15 +102,10 @@ public final class Catalog {
                 image.close();
                 return null;
             }
-            for (int y = 0; y < 90; y++) {
-                for (int x = 0; x < 176; x++) {
-                    int argb = image.getColorArgb(x, y);
-                    int gray = (54 * (argb >> 16 & 255) + 183 * (argb >> 8 & 255) + 19 * (argb & 255)) >> 8;
-                    image.setColorArgb(x, y, (argb & 0xff000000) | (gray * 0x010101));
-                }
-            }
             Identifier id = Identifier.of("profilecovers", "remote/" + name);
-            MinecraftClient.getInstance().getTextureManager().registerTexture(id, new NativeImageBackedTexture(image));
+            var texture = new NativeImageBackedTexture(image);
+            MinecraftClient.getInstance().getTextureManager().registerTexture(id, texture);
+            texture.setFilter(true, false);
             TEXTURES.put(name, id);
             return id;
         } catch (IOException | RuntimeException ignored) {
