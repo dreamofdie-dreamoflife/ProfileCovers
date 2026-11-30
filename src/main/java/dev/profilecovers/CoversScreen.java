@@ -45,7 +45,7 @@ final class CoversScreen extends Screen {
         float y = top + slide(progress);
         double mx = (mouseX - left) / scale;
         double my = (mouseY - y) / scale;
-        ctx.fill(0, 0, width, height, ((int) (progress * 164)) << 24);
+        ctx.fill(0, 0, width, height, (((int) (progress * 255)) << 24) | 0x0b0b0b);
         ctx.getMatrices().push();
         ctx.getMatrices().translate(left, y, 0);
         ctx.getMatrices().scale(scale, scale, 1);
@@ -56,7 +56,7 @@ final class CoversScreen extends Screen {
         ctx.fill(117, 38, 118, PANEL_HEIGHT - 1, 0xff343434);
         label(ctx, "Обложки профиля", 14, 13, INK);
         button(ctx, "Обновить с GitHub", 322, 8, 120, 22, mx, my, false);
-        button(ctx, "Обложки профиля", 9, 49, 100, 22, mx, my, true);
+        button(ctx, "Обложки", 9, 49, 100, 22, mx, my, true);
         button(ctx, "Стандартная", 9, 204, 100, 20, mx, my, ProfileCovers.selected.isEmpty());
 
         var covers = Catalog.covers;

@@ -32,7 +32,7 @@ public final class ProfileCovers implements ClientModInitializer {
         }
 
         KeyBinding open = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.profilecovers.open", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT,
+                "key.profilecovers.open", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F8,
                 "key.categories.profilecovers"));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (open.wasPressed()) {
@@ -52,5 +52,3 @@ public final class ProfileCovers implements ClientModInitializer {
         }
     }
 }
-
-
