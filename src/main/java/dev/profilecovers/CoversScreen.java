@@ -6,6 +6,7 @@ import net.minecraft.client.render.RenderLayer;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Util;
+import net.minecraft.util.math.RotationAxis;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.HashMap;
@@ -85,10 +86,26 @@ final class CoversScreen extends Screen {
         label(ctx, Catalog.covers.size() + " обложек", 27, 27, MUTED);
         rounded(ctx, 8, 48, 96, 23, 7, faded(white(38)));
         rounded(ctx, 3, 53, 2, 13, 1, faded(WHITE));
-        rounded(ctx, 16, 54, 12, 10, 2, faded(WHITE));
-        ctx.fill(18, 56, 26, 62, faded(BLACK));
+        photoIcon(ctx, 15, 53);
         label(ctx, "Обложки", 34, 54, WHITE);
         button(ctx, "Стандартная", 8, 218, 96, 23, mx, my, ProfileCovers.selected.isEmpty());
+    }
+
+    private void photoIcon(DrawContext ctx, int x, int y) {
+        int ink = faded(WHITE);
+        rounded(ctx, x, y, 14, 12, 3, ink);
+        rounded(ctx, x + 1, y + 1, 12, 10, 2, faded(BLACK));
+        rounded(ctx, x + 9, y + 3, 2, 2, 1, ink);
+        photoStroke(ctx, x + 3, y + 9, -52, 5, ink);
+        photoStroke(ctx, x + 6, y + 5, 49, 6, ink);
+    }
+
+    private static void photoStroke(DrawContext ctx, int x, int y, int angle, int length, int color) {
+        ctx.getMatrices().push();
+        ctx.getMatrices().translate(x, y, 0);
+        ctx.getMatrices().multiply(RotationAxis.POSITIVE_Z.rotationDegrees(angle));
+        rounded(ctx, 0, 0, length, 1, 0, color);
+        ctx.getMatrices().pop();
     }
 
     private void drawGallery(DrawContext ctx, long now, double mx, double my) {
@@ -155,7 +172,7 @@ final class CoversScreen extends Screen {
     private void label(DrawContext ctx, String text, int x, int y, int color) {
         if (alpha <= 0.04f) return;
         ctx.getMatrices().push();
-        ctx.getMatrices().translate(x, y, 0);
+        ctx.getMatrices().translate(x, y + 3, 0);
         ctx.getMatrices().scale(0.5f, 0.5f, 1);
         ctx.drawText(textRenderer, styled(text), 0, 0, faded(color), false);
         ctx.getMatrices().pop();
